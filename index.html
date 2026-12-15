@@ -1,0 +1,33 @@
+<html>
+<head>
+    <script src="https://code.jquery.com/jquery-3.4.1.js"></script>
+    <script>
+      function subscribe() {
+        var email = prompt("What is your email?", "user@example.com");
+        $.post({
+          type: "POST", url: "email", data: email,
+          contentType: "application/text; charset=utf-8", dataType: "json"
+        }).done(function(data) { alert(data); })
+          .fail(function() { alert("POST failed"); });
+      }
+    </script>
+</head>
+<body>
+    <h1 style="color: VERSION_COLOR;">Welcome to Student Data Project</h1>
+    <p>Explore academic performance metrics.</p>
+    
+    <nav>
+        <a href="browse.html">Browse Data</a> | 
+        <a href="donate.html">Support Us</a>
+    </nav>
+
+    <hr>
+    <h3>Data Insights</h3>
+    <img src="dashboard1.svg" width="400"><br>
+    <img src="dashboard1.svg?bins=50" width="400"><br>
+    <img src="dashboard2.svg" width="400"><br>
+
+    <hr>
+    <button onclick="subscribe()">Subscribe</button>
+</body>
+</html>
